@@ -71,6 +71,12 @@ test('a refused job is reported as failed, an outage is retryable', async () => 
   await assert.rejects(fal.check('a/b/c', 'abc-12345678'), /error 500/);
 });
 
+test('a refusal passes on the reason fal.ai gives', async () => {
+  const { fal } = fakeFal([[403, { detail: 'Account locked' }], [403, {}]]);
+  await assert.rejects(fal.submit('a/b', {}), { message: 'fal.ai: Account locked' });
+  await assert.rejects(fal.submit('a/b', {}), /out of balance/);
+});
+
 test('bad input never reaches the provider', async () => {
   const { calls, fal } = fakeFal([]);
   await withApp(fal, async (base) => {
