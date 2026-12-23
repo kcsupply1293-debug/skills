@@ -130,6 +130,7 @@ function refreshAi() {
   $('model-note').textContent = note;
   if (!server.connected) block = 'AI shots run on your own fal.ai account. Start Keygrip on your computer with FAL_KEY in its .env file to turn them on. Until then you can copy the full prompt into any video tool.';
   else if (model.ratios && !model.ratios.includes(state.ratio)) block = `${model.name} can't shoot ${state.ratio}. Choose ${model.ratios.join(', ')} under Frame.`;
+  else if (model.needsFrame && !state.fromFrame) block = `${model.name} needs a start frame. Tick "Start from the first frame in the monitor".`;
   else if (state.source === 'photo' && !state.scene.trim()) block = 'Describe what is in the shot first.';
   $('generate').disabled = Boolean(block) || submitting || Boolean(recording) || !stage;
   $('generate').textContent = submitting ? 'Sending' : still ? 'Generate still' : 'Generate shot';

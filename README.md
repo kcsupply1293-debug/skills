@@ -20,7 +20,7 @@ Then open http://localhost:5173.
 - **Floor plan** of the camera path, height and lens, in step with the preview.
 - **Three 3D sets**, or your own photo with estimated depth.
 - **Render here**: records the shot in your browser as MP4 or WebM. Free, with no upload.
-- **Shoot with AI**: sends the prompt, the camera move and an optional first frame to Kling 3 Pro, Seedance 2.0 Fast, Hailuo 2.3 or Nano Banana 2 (stills).
+- **Shoot with AI**: sends the prompt, the camera move and an optional first frame to Hailuo 02 Draft (lowest cost), Kling 3 Pro, Seedance 2.0 Fast, Hailuo 2.3 or Nano Banana 2 (stills).
 - **Takes**: a library kept in this browser, with download, delete and "Use this set-up".
 
 ## Turn on AI shots

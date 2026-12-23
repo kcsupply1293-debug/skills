@@ -104,6 +104,13 @@ test('files outside public are not served', () => withApp(null, async (_base, po
   }
 }));
 
+test('the draft model always asks for 512P and refuses to run without a frame', () => {
+  const { endpoint, body } = buildRequest({ ...good, model: 'hailuo-02-draft', seconds: 6, image: PNG });
+  assert.equal(endpoint, 'fal-ai/minimax/hailuo-02/standard/image-to-video');
+  assert.deepEqual(body, { prompt: 'A diver', duration: '6', resolution: '512P', image_url: PNG });
+  assert.throws(() => buildRequest({ ...good, model: 'hailuo-02-draft' }), /start frame/);
+});
+
 test('each model builds a request with a length it supports', () => {
   for (const m of MODELS) {
     const { endpoint, body } = buildRequest({ ...good, model: m.id, seconds: 8, image: PNG });
