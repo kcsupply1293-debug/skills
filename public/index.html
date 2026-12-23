@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keygrip</title>
+<meta name="claude:search" content="Keygrip is a camera-move studio. Pick one of twenty camera moves, see it live on a 3D set or on your own photo, mix moves, grade the look and render a video clip. Grey grading-room interface with a cobalt overhead floor plan. Also known as an AI video generator, previs tool or shot planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3bd1'/%3E%3Cpath d='M7 25C7 13 13 8 25 8' fill='none' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="#shoot">Keygrip</a>
+  <nav aria-label="Views">
+    <a href="#shoot" id="nav-shoot">Shoot</a>
+    <a href="#takes" id="nav-takes">Takes <span id="count"></span></a>
+  </nav>
+</header>
+
+<main id="view-shoot">
+  <h1>Block the camera move, then shoot it</h1>
+  <div class="floor">
+    <section class="view" aria-label="Monitor">
+      <div class="monitor" id="monitor">
+        <canvas id="canvas" role="img" aria-label="Live preview of the shot"></canvas>
+        <div class="focus" id="focus" hidden></div>
+        <p class="veil" id="veil">Building the set</p>
+      </div>
+      <div class="transport">
+        <button type="button" id="play" class="round" aria-label="Pause"></button>
+        <input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="Position in the shot">
+        <output id="clock">0.0 s</output>
+      </div>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <section class="plan" aria-label="Floor plan of the camera path">
+      <svg id="plan" viewBox="0 0 360 300" role="img"></svg>
+      <p id="about"></p>
+    </section>
+
+    <section class="moves" aria-labelledby="moves-title">
+      <div class="row">
+        <h2 id="moves-title">Camera move</h2>
+        <div class="chips" id="groups" role="group" aria-label="Filter moves"></div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <form class="sheet" id="sheet">
+      <div class="tabs" role="tablist" aria-label="How to shoot">
+        <button type="button" role="tab" id="tab-previs" aria-controls="pane-previs">Render here</button>
+        <button type="button" role="tab" id="tab-ai" aria-controls="pane-ai">Shoot with AI</button>
+      </div>
+
+      <fieldset>
+        <legend>Set</legend>
+        <div class="choice" id="sources"></div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </fieldset>
+      <label for="strength">Strength <output id="strength-out"></output></label>
+      <input type="range" id="strength" min="0.25" max="1.75" step="0.05">
+      <label for="second">Mix in a second move</label>
+      <select id="second"></select>
+      <div class="pair">
+        <div><label for="seconds">Length</label><select id="seconds"></select></div>
+        <div><label for="ratio">Frame</label><select id="ratio"></select></div>
+      </div>
+
+      <div id="pane-previs" role="tabpanel" aria-labelledby="tab-previs">
+        <label for="look">Look</label>
+        <select id="look"></select>
+        <button type="submit" class="go" id="render">Render take</button>
+        <p class="note">Renders in your browser, in real time. Free, and nothing is uploaded.</p>
+      </div>
+
+      <div id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+        <div id="model-wrap"><label for="model">Model</label><select id="model"></select><p class="note" id="model-note"></p></div>
+        <label for="scene">What's in the shot</label>
+        <textarea id="scene" rows="4" maxlength="1500"></textarea>
+        <label class="tick"><input type="checkbox" id="from-frame"> Start from the first frame in the monitor</label>
+        <label class="tick" id="audio-wrap"><input type="checkbox" id="audio"> Generate sound</label>
+        <details><summary>Full prompt</summary><p id="prompt"></p><button type="button" id="copy">Copy prompt</button></details>
+        <button type="submit" class="go" id="generate">Generate shot</button>
+        <p class="note" id="ai-note"></p>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</main>
+
+<main id="view-takes" hidden>
+  <h1>Takes</h1>
+  <p class="lead" id="takes-lead"></p>
+  <div class="reel" id="reel"></div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<noscript>Keygrip needs JavaScript to draw the shot.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

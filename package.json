@@ -1,0 +1,12 @@
+{
+  "name": "keygrip",
+  "version": "0.1.0",
+  "description": "Camera-move studio: block a shot in 3D or on a photo, then shoot it with an AI video model.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
